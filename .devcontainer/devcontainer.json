@@ -1,0 +1,22 @@
+{
+  "name": "AURORA BANK · 极光银行 Sandbox",
+  "image": "mcr.microsoft.com/devcontainers/python:3.12-bookworm",
+  "features": {},
+  "forwardPorts": [8000],
+  "portsAttributes": {
+    "8000": {
+      "label": "AURORA BANK Web & API",
+      "onAutoForward": "openBrowser",
+      "visibility": "public"
+    }
+  },
+  "postCreateCommand": "sudo apt-get update && sudo apt-get install -y --no-install-recommends fonts-noto-cjk && pip install --no-cache-dir -r requirements.txt && mkdir -p data && alembic upgrade head && python -m backend.seed && chmod +x start.sh .devcontainer/start-codespace.sh",
+  "postAttachCommand": "bash .devcontainer/start-codespace.sh",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-python.python"
+      ]
+    }
+  }
+}

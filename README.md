@@ -1,6 +1,14 @@
 # AURORA BANK · 极光银行 — 全栈模拟网上银行沙盒
 
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/aicubeguge-ops/aurora-bank)
+
 > **重要声明**：**模拟环境 · 无真实资金效力**。本系统为网上银行全栈工程沙盒，所有资金、账户、卡片、汇率、行情、贷款、清算及审批流程均为本地模拟数据，不接入任何真实银行、支付网络或证券市场，亦不收集真实身份证件或外部银行凭据，不可描述为已通过生产金融合规或安全认证的系统。
+
+## ☁️ GitHub Codespaces 云端一键运行（零本地环境）
+
+点击上方 **Open in GitHub Codespaces** 徽章（或在仓库页点击 **Code → Codespaces → Create codespace on main**）：
+1. 容器将自动安装 Python 依赖与中文字体、执行 Alembic 迁移与 20,446 笔确定性数据播种；
+2. 自动在 `8000` 端口启动完整前后端服务并弹出公开 HTTPS 预览页（GitHub 免费账号每月包含 60 小时云端运行额度）。
 
 ---
 
