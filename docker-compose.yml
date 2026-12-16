@@ -1,0 +1,57 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: aurora-bank-postgres
+    environment:
+      POSTGRES_USER: aurora
+      POSTGRES_PASSWORD: aurora_sandbox_password
+      POSTGRES_DB: aurora_bank
+    ports:
+      - "5432:5432"
+    volumes:
+      - aurora_pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U aurora -d aurora_bank"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    container_name: aurora-bank-redis
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  aurora-app:
+    build: .
+    container_name: aurora-bank-app
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      AURORA_ENV: sandbox
+      AURORA_HOST: 0.0.0.0
+      AURORA_PORT: 8000
+      DATABASE_URL: postgresql+psycopg://aurora:aurora_sandbox_password@postgres:5432/aurora_bank
+      REDIS_URL: redis://redis:6379/0
+      AURORA_SECRET_KEY: change-me-in-deployment-aurora-sandbox-secret-key
+      ENABLE_MOCK_INBOX: "true"
+      ENABLE_BUSINESS_CLOCK: "true"
+      ENABLE_SANDBOX_RESET: "true"
+    ports:
+      - "8000:8000"
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8000/api/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  aurora_pg_data:
